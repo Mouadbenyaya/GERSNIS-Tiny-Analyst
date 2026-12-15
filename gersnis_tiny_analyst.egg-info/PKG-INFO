@@ -1,0 +1,25 @@
+Metadata-Version: 2.4
+Name: gersnis-tiny-analyst
+Version: 0.1.0
+Summary: Interactive, human-in-the-loop dataset cleaning for pandas (deterministic rules only).
+Author: GERSNIS Tiny Analyst contributors
+License: MIT
+Keywords: pandas,data-cleaning,data-quality,csv,jupyter
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Science/Research
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Topic :: Scientific/Engineering :: Information Analysis
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: pandas>=2.0
+Requires-Dist: numpy>=1.23
+Requires-Dist: pydantic>=2.0
+Provides-Extra: cli
+Requires-Dist: rich>=13.0; extra == "cli"
+Provides-Extra: dev
+Requires-Dist: pytest>=7.4; extra == "dev"
+Requires-Dist: pytest-cov>=4.1; extra == "dev"
+Requires-Dist: nbformat>=5.9; extra == "dev"

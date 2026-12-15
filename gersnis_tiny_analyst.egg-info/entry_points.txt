@@ -1,0 +1,2 @@
+[console_scripts]
+gersnis-tiny = gersnis_tiny_analyst.cli:main

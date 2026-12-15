@@ -1,0 +1,207 @@
+customer_id;email;full_name;country;city;monthly_spend;age;segment;zip_code;external_ref;notes
+001000;user1@example.com;  josé dubois  ;france ;Paris;N/A;;N/A;47932;REF-00001;
+001001;user2@example.com;Élodie Moreau;France;Lyon;237 116,64;55;Retail;54811;REF-00002;review pending
+001002;user3@example.com;François Bernard;France;Marseille;985,11;22;Retail;55643;REF-00003;review pending
+001003;user4@example.com;Anaïs Martín;France;Bordeaux;2316 199,15;21;Retail;51994;REF-00004;review pending
+001004;user5@example.com;Luc Étienne;France;Lille;905,05;21;Retail;17456;REF-00005;review pending
+001005;user6@example.com;Marie Petit;France;Toulouse;1716,18;36;Retail;15440;REF-00006;
+001006;user7@example.com;Théo Lemoine;France;Paris;1263 299,71;54;Retail;83744;REF-00007;review pending
+001007;user8@example.com;iNÈS fAURE;France;Lyon;1525,12;30;Retail;93338;REF-00008;review pending
+001008;user9@example.com;Paul Robert;France;Marseille;2311,07;22;Retail;26996;REF-00009;review pending
+001009;user10@example.com;Céline García;France;Bordeaux;2786,68;49;RETAIL;41176;REF-00010;review pending
+001010;user11@example.com;José Dubois;France;Lille;2398,58;47;Retail;39292;REF-00011;
+001011;user12@example.com;Élodie Moreau;France ;Toulouse;736 294,89;33;Retail;68839;REF-00012;review pending
+001012;user13@example.com;François Bernard;France;Paris;1406,93;49;Retail;37741;REF-00013;review pending
+001013;user14@example.com;Anaïs Martín;fRANCE;Lyon;299,15;?;Retail;54805;REF-00014;review pending
+001014;user15@example.com;lUC éTIENNE;France;Marseille;;28;Retail;55273;REF-00015;review pending
+001015;user16@example.com;Marie Petit;France;Bordeaux;2737,09;20;N/A;75108;REF-00016;
+001016;user17@example.com;Théo Lemoine;France;Lille;1285,43;68;Retail;77906;REF-00017;review pending
+001017;user18@example.com;  Inès Faure  ;France;Toulouse;2375.247,58;49;Retail;91363;REF-00018;review pending
+001018;user19@example.com;Paul Robert;France;Paris;266,07;60;RETAIL;84821;REF-00019;review pending
+001019;user20@example.com;Céline García;FRANCE;Lyon;2790,57;54;Retail;93930;REF-00020;review pending
+001020;user21@example.com;José Dubois;France;Marseille;2738.852,44;42;Retail;80075;REF-00021;
+001021;user22@example.com;éLODIE mOREAU;France;Bordeaux;N/A;25;Retail;52154;REF-00022;review pending
+001022;user23@example.com;François Bernard;France ;Lille;2033 868,10;43;Retail;36417;REF-00023;review pending
+001023;user24@example.com;ANAÏS MARTÍN;France;Toulouse;?;26;Retail;92589;REF-00024;review pending
+001024;user25@example.com;Luc Étienne;France;Paris;1469,87;44;Retail;30246;REF-00025;review pending
+001025;user26@example.com;Marie Petit;France;Lyon;339 430,22;27;Retail;63566;REF-00026;
+001026;user27@example.com;Théo Lemoine;fRANCE;Marseille;2413,23;?;Retail;36954;REF-00027;review pending
+001027;user28@example.com;Inès Faure;France;Bordeaux;596,53;18;RETAIL;48399;REF-00028;review pending
+001028;user29@example.com;pAUL rOBERT;France;Lille;;57;Retail;59854;REF-00029;review pending
+001029;user30@example.com;Céline García;Frañce;Toulouse;2787,71;67;Retail;52176;REF-00030;review pending
+001030;user31@example.com;José Dubois;France;Paris;1614,13;43;N/A;83138;REF-00031;
+001031;user32@example.com;Élodie Moreau;France;Lyon;254.472,24;43;Retail;14409;REF-00032;review pending
+001032;user33@example.com;François Bernard;France;Marseille;2460.192,06;39;Retail;70336;REF-00033;review pending
+001033;user34@example.com;Anaïs Martín;France ;Bordeaux;1489.239,78;24;Retail;49314;REF-00034;review pending
+001034;user35@example.com;  Luc Étienne  ;France;Lille;2598,32;27;Retail;78942;REF-00035;review pending
+001035;user36@example.com;mARIE pETIT;France;Toulouse;1942.877,15;41;Retail;63418;REF-00036;
+001036;user37@example.com;Théo Lemoine;France;Paris;351.647,18;37;RETAIL;90710;REF-00037;review pending
+001037;user38@example.com;Inès Faure;France;Lyon;2114 952,02;;Retail;90449;REF-00038;review pending
+001038;user39@example.com;Paul Robert;FRANCE;Marseille;110,97;52;Retail;39072;REF-00039;review pending
+001039;user40@example.com;Céline García;fRANCE;Bordeaux;372,89;?;Retail;67948;REF-00040;review pending
+001040;user41@example.com;José Dubois;France;Lille;684 988,45;41;Retail;43210;REF-00041;
+001041;user42@example.com;Élodie Moreau;France;Toulouse;913 463,78;58;Retail;26204;REF-00042;review pending
+001042;user43@example.com;fRANÇOIS bERNARD;France;Paris;N/A;51;Retail;33971;REF-00043;review pending
+001043;user44@example.com;Anaïs Martín;France;Lyon;2836,77;30;Retail;58620;REF-00044;review pending
+001044;user45@example.com;Luc Étienne;France ;Marseille;2961,44;69;Retail;10557;REF-00045;review pending
+001045;user46@example.com;Marie Petit;France;Bordeaux;418,29;32;N/A;25783;REF-00046;
+001046;user47@example.com;THÉO LEMOINE;France;Lille;?;39;Retail;79989;REF-00047;review pending
+001047;user48@example.com;Inès Faure;France;Toulouse;7,61;71;Retail;84297;REF-00048;review pending
+001048;user49@example.com;Paul Robert;France;Paris;2705,15;23;Retail;93257;REF-00049;review pending
+001049;user50@example.com;cÉLINE gARCÍA;France;Lyon;816 751,61;66;Retail;94612;REF-00050;review pending
+001050;user51@example.com;José Dubois;France;Marseille;1897.322,51;43;Retail;03611;REF-00051;
+001051;user52@example.com;  Élodie Moreau  ;France;Bordeaux;2419 852,59;27;Retail;71914;REF-00052;review pending
+001052;user53@example.com;François Bernard;fRANCE;Lille;536.282,02;?;Retail;56861;REF-00053;review pending
+001053;user54@example.com;Anaïs Martín;France;Toulouse;864,03;30;Retail;27890;REF-00054;review pending
+001054;user55@example.com;Luc Étienne;France;Paris;2052,30;36;RETAIL;42729;REF-00055;review pending
+001055;user56@example.com;Marie Petit;France ;Lyon;2229 157,53;34;Retail;86832;REF-00056;
+001056;user57@example.com;tHÉO lEMOINE;France;Marseille;;55;Retail;17140;REF-00057;review pending
+001057;user58@example.com;Inès Faure;FRANCE;Bordeaux;621,67;52;Retail;02452;REF-00058;review pending
+001058;user59@example.com;Paul Robert;Frañce;Lille;750.322,77;46;Retail;62062;REF-00059;review pending
+001059;user60@example.com;Céline García;France;Toulouse;2970,15;57;Retail;08095;REF-00060;review pending
+001060;user61@example.com;José Dubois;France;Paris;2794,66;38;N/A;72803;REF-00061;
+001061;user62@example.com;Élodie Moreau;France;Lyon;434.434,71;48;Retail;05532;REF-00062;review pending
+001062;user63@example.com;François Bernard;France;Marseille;400,64;67;Retail;73627;REF-00063;review pending
+001063;user64@example.com;aNAÏS mARTÍN;France;Bordeaux;N/A;19;RETAIL;80286;REF-00064;review pending
+001064;user65@example.com;Luc Étienne;France;Lille;2482 578,65;50;Retail;69899;REF-00065;review pending
+001065;user66@example.com;Marie Petit;gERMANY;Toulouse;1958 948,64;?;Retail;26554;REF-00066;
+001066;user67@example.com;Théo Lemoine;Germany ;Paris;1833,17;71;Retail;15942;REF-00067;review pending
+001067;user68@example.com;Inès Faure;Germany;Lyon;1810.461,40;43;Retail;27878;REF-00068;review pending
+001068;user69@example.com;  Paul Robert  ;Germany;Marseille;1240 624,15;60;Retail;17991;REF-00069;review pending
+001069;user70@example.com;CÉLINE GARCÍA;Germany;Bordeaux;?;47;Retail;87535;REF-00070;review pending
+001070;user71@example.com;jOSÉ dUBOIS;Germany;Lille;;71;Wholesale;67582;REF-00071;
+001071;user72@example.com;Élodie Moreau;Germany;Toulouse;1389 651,53;43;Wholesale;94654;REF-00072;review pending
+001072;user73@example.com;François Bernard;Germany;Paris;79,43;41;WHOLESALE;60119;REF-00073;review pending
+001073;user74@example.com;Anaïs Martín;Germany;Lyon;2880,02;46;Wholesale;43451;REF-00074;review pending
+001074;user75@example.com;Luc Étienne;Germany;Marseille;2555,37;;Wholesale;08427;REF-00075;review pending
+001075;user76@example.com;Marie Petit;Germany;Bordeaux;936.540,13;25;N/A;23797;REF-00076;
+001076;user77@example.com;Théo Lemoine;GERMANY;Lille;530,54;35;Wholesale;53209;REF-00077;review pending
+001077;user78@example.com;iNÈS fAURE;Germany ;Toulouse;2197,65;27;Wholesale;64830;REF-00078;call back
+001078;user79@example.com;Paul Robert;gERMANY;Paris;1339,11;?;Wholesale;07541;REF-00079;review pending
+001079;user80@example.com;Céline García;Germany;Lyon;2818,23;69;Wholesale;09492;REF-00080;review pending
+001080;user81@example.com;José Dubois;Germany;Marseille;68.519,81;35;Wholesale;29152;REF-00081;
+001081;user82@example.com;Élodie Moreau;Germany;Bordeaux;1083,15;22;WHOLESALE;01514;REF-00082;review pending
+001082;user83@example.com;François Bernard;Germany;Lille;2265,53;39;Wholesale;81488;REF-00083;review pending
+001083;user84@example.com;Anaïs Martín;Germany;Toulouse;176 224,67;26;Wholesale;06604;REF-00084;review pending
+001084;user85@example.com;lUC éTIENNE;Germany;Paris;N/A;29;Wholesale;69611;REF-00085;review pending
+001085;user86@example.com;  Marie Petit  ;Germany;Lyon;843,37;66;Wholesale;65548;REF-00086;
+001086;user87@example.com;Théo Lemoine;Germany;Marseille;728,34;61;Wholesale;02381;REF-00087;review pending
+001087;user88@example.com;Inès Faure;Germany;Bordeaux;151.983,01;34;Wholesale;67402;REF-00088;review pending
+001088;user89@example.com;Paul Robert;Germany ;Lille;1006.778,57;48;Wholesale;51523;REF-00089;review pending
+001089;user90@example.com;Céline García;Germany;Toulouse;1260 453,88;50;Wholesale;92632;REF-00090;review pending
+001090;user91@example.com;José Dubois;España;Paris;2604,17;64;N/A;45555;REF-00091;
+001091;user92@example.com;éLODIE mOREAU;eSPAÑA;Lyon;531.562,01;?;online;07262;REF-00092;review pending
+001092;user93@example.com;FRANÇOIS BERNARD;España;Marseille;?;23;online;87890;REF-00093;review pending
+001093;user94@example.com;Anaïs Martín;espana;Bordeaux;2452,31;36;online;05930;REF-00094;review pending
+001094;user95@example.com;Luc Étienne;España;Lille;759,20;47;online;58436;REF-00095;review pending
+001095;user96@example.com;Marie Petit;ESPAÑA;Toulouse;1078,46;18;online;71707;REF-00096;
+001096;user97@example.com;Théo Lemoine;España;Paris;1001,04;38;online;28557;REF-00097;review pending
+001097;user98@example.com;Inès Faure;España;Lyon;749,00;40;online;50021;REF-00098;review pending
+001098;user99@example.com;pAUL rOBERT;España;Marseille;;23;online;85986;REF-00099;review pending
+001099;user100@example.com;Céline García;España ;Bordeaux;1016.241,64;30;ONLINE;18857;REF-00100;review pending
+001100;user101@example.com;José Dubois;España;Lille;2403,05;43;Retail;02949;REF-00101;
+001101;user102@example.com;Élodie Moreau;España;Toulouse;1246 298,80;37;Retail;20350;REF-00102;review pending
+001102;user103@example.com;  François Bernard  ;España;Paris;2932,76;60;Retail;42748;REF-00103;review pending
+001103;user104@example.com;Anaïs Martín;España;Lyon;2024,19;64;Retail;94917;REF-00104;review pending
+001104;user105@example.com;Luc Étienne;eSPAÑA;Marseille;2634.968,18;?;Retail;18260;REF-00105;review pending
+001105;user106@example.com;mARIE pETIT;Italy;Bordeaux;N/A;51;N/A;05487;REF-00106;
+001106;user107@example.com;Théo Lemoine;Italy;Lille;2609.778,46;26;Retail;06656;REF-00107;review pending
+001107;user108@example.com;Inès Faure;Italy;Toulouse;77,80;58;Retail;89217;REF-00108;review pending
+001108;user109@example.com;Paul Robert;Italy;Paris;2004.818,33;33;RETAIL;70150;REF-00109;review pending
+001109;user110@example.com;Céline García;Italy;Lyon;2700.841,67;23;Retail;34808;REF-00110;review pending
+001110;user111@example.com;José Dubois;Italy ;Marseille;2987 477,96;33;Retail;50143;REF-00111;
+001111;user112@example.com;Élodie Moreau;Italy;Bordeaux;1962,87;;Retail;06128;REF-00112;review pending
+001112;user113@example.com;fRANÇOIS bERNARD;Italy;Lille;;57;Retail;43487;REF-00113;review pending
+001113;user114@example.com;Anaïs Martín;France;Toulouse;2668,95;34;Retail;81416;REF-00114;review pending
+001114;user115@example.com;Luc Étienne;FRANCE;Paris;546,01;54;Retail;07951;REF-00115;review pending
+001115;user116@example.com;MARIE PETIT;France;Lyon;?;49;Retail;92914;REF-00116;
+001116;user117@example.com;Théo Lemoine;Frañce;Marseille;1169,59;51;Retail;61125;REF-00117;review pending
+001117;user118@example.com;Inès Faure;fRANCE;Bordeaux;485 517,70;?;RETAIL;02295;REF-00118;review pending
+001118;user119@example.com;Paul Robert;France;Lille;1879,09;36;Retail;58911;REF-00119;review pending
+001119;user120@example.com;  cÉLINE gARCÍA  ;France;Toulouse;1584 291,26;35;Retail;18579;REF-00120;review pending
+001120;user121@example.com;José Dubois;France;Paris;2146,33;65;N/A;17381;REF-00121;
+001121;user122@example.com;Élodie Moreau;France ;Lyon;2587,65;56;Retail;14769;REF-00122;review pending
+001122;user123@example.com;François Bernard;France;Marseille;1495,29;63;Retail;63720;REF-00123;review pending
+001123;user124@example.com;Anaïs Martín;France;Bordeaux;101.876,20;43;Retail;39578;REF-00124;review pending
+001124;user125@example.com;Luc Étienne;France;Lille;576,53;64;Retail;49297;REF-00125;review pending
+001125;user126@example.com;Marie Petit;France;Toulouse;495.656,42;38;Retail;15735;REF-00126;
+001126;user127@example.com;tHÉO lEMOINE;France;Paris;N/A;30;RETAIL;33190;REF-00127;review pending
+001127;user128@example.com;Inès Faure;France;Lyon;266,50;41;Retail;77225;REF-00128;review pending
+001128;user129@example.com;Paul Robert;France;Marseille;1477,54;22;Retail;06327;REF-00129;review pending
+001129;user130@example.com;Céline García;France;Bordeaux;416,06;35;Retail;83226;REF-00130;review pending
+001130;user131@example.com;José Dubois;fRANCE;Lille;1021,34;?;Retail;66973;REF-00131;
+001131;user132@example.com;Élodie Moreau;France;Toulouse;777,98;38;Retail;56066;REF-00132;review pending
+001132;user133@example.com;François Bernard;France ;Paris;2584,51;19;Retail;71989;REF-00133;review pending
+001133;user134@example.com;aNAÏS mARTÍN;FRANCE;Lyon;2947.779,10;31;Retail;18163;REF-00134;review pending
+001134;user135@example.com;Luc Étienne;France;Marseille;1172.922,62;59;Retail;61891;REF-00135;review pending
+001135;user136@example.com;Marie Petit;France;Bordeaux;1407,36;44;N/A;33521;REF-00136;
+001136;user137@example.com;  Théo Lemoine  ;France;Lille;2673,33;65;Retail;85983;REF-00137;review pending
+001137;user138@example.com;Inès Faure;France;Toulouse;1232,61;33;Retail;87671;REF-00138;review pending
+001138;user139@example.com;PAUL ROBERT;France;Paris;?;43;Retail;65153;REF-00139;review pending
+001139;user140@example.com;Céline García;France;Lyon;901,57;53;Retail;58978;REF-00140;review pending
+001140;user141@example.com;jOSÉ dUBOIS;France;Marseille;;45;Retail;44821;REF-00141;
+001141;user142@example.com;Élodie Moreau;France;Bordeaux;373 649,40;53;Retail;26496;REF-00142;review pending
+001142;user143@example.com;François Bernard;France;Lille;1690,49;19;Retail;68704;REF-00143;review pending
+001143;user144@example.com;Anaïs Martín;fRANCE ;Toulouse;1543,34;?;Retail;08135;REF-00144;review pending
+001144;user145@example.com;Luc Étienne;France;Paris;1136,73;49;RETAIL;16499;REF-00145;review pending
+001145;user146@example.com;Marie Petit;Frañce;Lyon;2061 243,67;61;Retail;50406;REF-00146;
+001146;user147@example.com;Théo Lemoine;France;Marseille;2645,57;43;Retail;40897;REF-00147;review pending
+001147;user148@example.com;iNÈS fAURE;France;Bordeaux;N/A;72;Retail;64203;REF-00148;review pending
+001148;user149@example.com;Paul Robert;France;Lille;299,50;;Retail;61362;REF-00149;review pending
+001149;user150@example.com;Céline García;France;Toulouse;1017 328,13;46;Retail;89401;REF-00150;review pending
+001150;user151@example.com;José Dubois;France;Paris;2956,89;24;N/A;11142;REF-00151;
+001151;user152@example.com;Élodie Moreau;France;Lyon;161 490,00;53;Retail;84608;REF-00152;review pending
+001152;user153@example.com;François Bernard;FRANCE;Marseille;1244,16;63;Retail;69240;REF-00153;review pending
+001153;user154@example.com;  Anaïs Martín  ;France;Bordeaux;1791.214,89;58;RETAIL;68739;REF-00154;review pending
+001154;user155@example.com;lUC éTIENNE;France ;Lille;;55;Retail;29306;REF-00155;review pending
+001155;user156@example.com;Marie Petit;France;Toulouse;2461.947,00;68;Retail;36518;REF-00156;
+001156;user157@example.com;Théo Lemoine;fRANCE;Paris;2640,31;?;Retail;68981;REF-00157;review pending
+001157;user158@example.com;Inès Faure;France;Lyon;2240.740,31;33;Retail;02856;REF-00158;review pending
+001158;user159@example.com;Paul Robert;France;Marseille;2041,86;30;Retail;10629;REF-00159;review pending
+001159;user160@example.com;Céline García;France;Bordeaux;933,85;34;Retail;48526;REF-00160;review pending
+001160;user161@example.com;José Dubois;France;Lille;2019,04;32;Retail;94154;REF-00161;
+001161;user162@example.com;élodie moreau;France;Toulouse;?;44;Retail;25963;REF-00162;review pending
+001162;user163@example.com;François Bernard;France;Paris;1196,94;18;RETAIL;08839;REF-00163;review pending
+001163;user164@example.com;Anaïs Martín;France;Lyon;2030,25;31;Retail;25420;REF-00164;review pending
+001164;user165@example.com;Luc Étienne;France;Marseille;1905,28;32;Retail;38658;REF-00165;review pending
+001165;user166@example.com;Marie Petit;France ;Bordeaux;2554,63;24;N/A;24552;REF-00166;
+001166;user167@example.com;Théo Lemoine;France;Lille;1986.360,53;32;Retail;27912;REF-00167;review pending
+001167;user168@example.com;Inès Faure;France;Toulouse;2441,18;19;Retail;06795;REF-00168;review pending
+001168;user169@example.com;pAUL rOBERT;France;Paris;N/A;63;Retail;58936;REF-00169;review pending
+001169;user170@example.com;Céline García;fRANCE;Lyon;1286.225,93;?;Retail;24994;REF-00170;review pending
+001170;user171@example.com;  José Dubois  ;France;Marseille;2672,67;29;Wholesale;04181;REF-00171;
+001171;user172@example.com;Élodie Moreau;FRANCE;Bordeaux;2721,92;37;WHOLESALE;49006;REF-00172;review pending
+001172;user173@example.com;François Bernard;France;Lille;1812.114,21;39;Wholesale;10586;REF-00173;review pending
+001173;user174@example.com;Anaïs Martín;France;Toulouse;1721,15;40;Wholesale;27185;REF-00174;review pending
+001174;user175@example.com;Luc Étienne;Frañce;Paris;1460,98;42;Wholesale;56682;REF-00175;review pending
+001175;user176@example.com;mARIE pETIT;France;Lyon;201,90;23;Wholesale;25653;REF-00176;
+001176;user177@example.com;Théo Lemoine;France ;Marseille;2218 657,57;41;Wholesale;03970;REF-00177;review pending
+001177;user178@example.com;Inès Faure;France;Bordeaux;1682,31;58;Wholesale;05329;REF-00178;review pending
+001178;user179@example.com;Paul Robert;Germany;Lille;142.143,59;42;Wholesale;08239;REF-00179;review pending
+001179;user180@example.com;Céline García;Germany;Toulouse;1388,46;56;Wholesale;43906;REF-00180;review pending
+001180;user181@example.com;José Dubois;Germany;Paris;178,33;57;N/A;36128;REF-00181;
+001181;user182@example.com;Élodie Moreau;Germany;Lyon;15,92;37;Wholesale;83098;REF-00182;review pending
+001182;user183@example.com;fRANÇOIS bERNARD;gERMANY;Marseille;;?;Wholesale;32906;REF-00183;review pending
+001183;user184@example.com;Anaïs Martín;Germany;Bordeaux;2021,16;45;Wholesale;23979;REF-00184;review pending
+001184;user185@example.com;LUC ÉTIENNE;Germany;Lille;?;18;Wholesale;60396;REF-00185;review pending
+001185;user186@example.com;Marie Petit;Germany;Toulouse;2440,10;;Wholesale;25863;REF-00186;
+001186;user187@example.com;Théo Lemoine;Germany;Paris;655,31;43;Wholesale;08485;REF-00187;review pending
+001187;user188@example.com;  Inès Faure  ;Germany ;Lyon;138,61;59;Wholesale;71384;REF-00188;review pending
+001188;user189@example.com;Paul Robert;Germany;Marseille;658.249,54;38;Wholesale;11021;REF-00189;review pending
+001189;user190@example.com;cÉLINE gARCÍA;Germany;Bordeaux;N/A;31;WHOLESALE;93032;REF-00190;review pending
+001190;user191@example.com;José Dubois;GERMANY;Lille;709 779,29;46;online;88357;REF-00191;
+001191;user192@example.com;Élodie Moreau;Germany;Toulouse;2205.544,99;33;online;74303;REF-00192;review pending
+001192;user193@example.com;François Bernard;Germany;Paris;1527,32;35;online;26109;REF-00193;review pending
+001193;user194@example.com;Anaïs Martín;Germany;Lyon;1013 424,23;46;online;75797;REF-00194;review pending
+001194;user195@example.com;Luc Étienne;Germany;Marseille;1336,08;30;online;32985;REF-00195;review pending
+001195;user196@example.com;Marie Petit;gERMANY;Bordeaux;2078 270,67;?;N/A;13413;REF-00196;
+001196;user197@example.com;tHÉO lEMOINE;Germany;Lille;;18;online;49005;REF-00197;review pending
+001197;user198@example.com;Inès Faure;Germany;Toulouse;1202.139,29;20;online;76441;REF-00198;review pending
+001198;user199@example.com;Paul Robert;Germany ;Paris;307,47;30;ONLINE;23300;REF-00199;review pending
+001199;user200@example.com;Céline García;Germany;Lyon;2470.299,33;46;online;45836;REF-00200;review pending
+001030;user31@example.com;José Dubois;France;Paris;1614,13;43;N/A;83138;REF-00031;
+001090;user91@example.com;José Dubois;España;Paris;2604,17;64;N/A;45555;REF-00091;
+001150;user151@example.com;José Dubois;France;Paris;2956,89;24;N/A;11142;REF-00151;
+009010;user11@example.com;Doublon José Dubois;France;Lille;42,00;44;Retail;39292;REF-X00010;
+009040;user41@example.com;Doublon José Dubois;France;Lille;42,00;44;Retail;43210;REF-X00040;
+009070;user71@example.com;Doublon jOSÉ dUBOIS;Germany;Lille;42,00;44;Wholesale;67582;REF-X00070;
