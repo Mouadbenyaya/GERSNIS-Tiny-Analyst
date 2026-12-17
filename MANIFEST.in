@@ -1,0 +1,9 @@
+include README.md
+include LICENSE
+include CHANGELOG.md
+include RELEASING.md
+include pyproject.toml
+include MANIFEST.in
+recursive-include tests *.py *.csv
+recursive-include examples *.py
+global-exclude __pycache__ *.py[cod]

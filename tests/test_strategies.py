@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import warnings
+
 import pandas as pd
 import pytest
 
@@ -110,6 +112,19 @@ class TestImpute:
         df = pd.DataFrame({"x": [None, None]})
         strategies.impute(df, "x", method="mode")
         assert df["x"].tolist() == ["Unknown", "Unknown"]
+
+    def test_impute_constant_on_numeric_column_is_future_proof(self):
+        # Regression: a string fill on a float column used to rely on pandas'
+        # implicit upcast, which is deprecated and will become an error.
+        df = pd.DataFrame({"x": [1.0, None, 3.0]})
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            strategies.impute(df, "x", method="constant", value="Unknown")
+        assert not [
+            w for w in caught
+            if "fill value" in str(w.message) or "Pandas4" in type(w.message).__name__
+        ]
+        assert df["x"].tolist() == [1.0, "Unknown", 3.0]
 
     def test_impute_constant_with_indicator(self):
         df = pd.DataFrame({"x": ["a", None, None]})

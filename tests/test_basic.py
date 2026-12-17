@@ -355,9 +355,11 @@ class TestPlanReplay:
         c2 = load_fixture("messy_customers_next_month.csv")
         with pytest.warns(UserWarning) as record:
             c2.apply_plan(c1.plan)
-        warning_text = str(record[0].message)
-        # Should mention new issues
-        assert "new issues" in warning_text.lower()
+        messages = [str(w.message).lower() for w in record]
+        # A refreshed file is a content change (warned), not a schema error...
+        assert any("content changed" in m for m in messages)
+        # ...and new issues not covered by the plan are still surfaced.
+        assert any("new issues" in m for m in messages)
 
     def test_plan_new_issues_warning(self):
         c1 = load_fixture("messy_customers.csv")
@@ -365,9 +367,17 @@ class TestPlanReplay:
         c2 = load_fixture("messy_customers_next_month.csv")
         with pytest.warns(UserWarning) as record:
             c2.apply_plan(c1.plan)
-        warning_text = str(record[0].message)
-        # Should mention new issues
-        assert "new issues" in warning_text.lower()
+        messages = [str(w.message).lower() for w in record]
+        assert any("new issues" in m for m in messages)
+
+    def test_apply_plan_strict_compatible_refresh_is_accepted(self):
+        """Strict mode must not block a new month with a compatible schema."""
+        c1 = load_fixture("messy_customers.csv")
+        c1.auto(policy="conservative", approve=True)
+        c2 = load_fixture("messy_customers_next_month.csv")
+        with pytest.warns(UserWarning):  # content change is still reported
+            plan = c2.apply_plan(c1.plan, strict=True)
+        assert plan is not None
 
 
 # ---------------------------------------------------------------------------

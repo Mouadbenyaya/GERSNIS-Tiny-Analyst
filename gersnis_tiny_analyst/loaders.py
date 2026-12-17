@@ -24,7 +24,7 @@ from .exceptions import (
     FileNotFound,
     HeaderOnly,
 )
-from .utils import DEFAULT_DISGUISED_TOKENS, disguised_mask
+from .utils import DEFAULT_DISGUISED_TOKENS, disguised_mask, file_sha256
 
 ENCODINGS = ("utf-8", "utf-8-sig", "cp1252", "latin-1")
 SEPARATORS = (",", ";", "\t", "|")
@@ -46,6 +46,8 @@ class LoadedData:
     sep: str | None = None
     decimal: str = "."
     from_csv: bool = False
+    sha256: str | None = None
+    size: int | None = None
 
     @property
     def thousands(self) -> str | None:
@@ -178,6 +180,10 @@ def load_csv(
         )
     except pd.errors.EmptyDataError as exc:
         raise EmptyFile(f"Empty file: {p}") from exc
+    except pd.errors.ParserError as exc:
+        raise DataLoadError(
+            f"Malformed CSV {p} (delimiter {chosen_sep!r}): {exc}"
+        ) from exc
     except UnicodeDecodeError as exc:
         raise DataLoadError(f"Could not decode {p} as {chosen_encoding}: {exc}") from exc
 
@@ -192,6 +198,8 @@ def load_csv(
         sep=chosen_sep,
         decimal=chosen_decimal,
         from_csv=True,
+        sha256=file_sha256(p),
+        size=p.stat().st_size,
     )
 
 

@@ -100,7 +100,10 @@ def _impute(df, col, method="median", value=None, indicator=None):
         fill = modes.iloc[0] if len(modes) else (value if value is not None else "Unknown")
         df[col] = s.fillna(fill)
     elif method == "constant":
-        df[col] = s.fillna(value if value is not None else "Unknown")
+        fill = value if value is not None else "Unknown"
+        if not isinstance(fill, (int, float)) and not pd.api.types.is_object_dtype(s):
+            s = s.astype(object)
+        df[col] = s.fillna(fill)
     else:
         raise ValueError("Unknown imputation method: " + str(method))
     if indicator:

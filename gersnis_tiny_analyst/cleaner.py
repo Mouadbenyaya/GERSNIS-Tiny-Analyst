@@ -32,7 +32,7 @@ from .models import CleaningPlan, Profile
 from .planner import build_plan
 from .question_engine import Question, build_questions, collect_answers, safe_default_answers
 from .report import Report
-from .utils import DEFAULT_DISGUISED_TOKENS
+from .utils import DEFAULT_DISGUISED_TOKENS, parse_numeric_series, schema_signature
 
 __all__ = ["AutoCleaner", "Preview"]
 
@@ -219,6 +219,8 @@ class AutoCleaner:
             constant_value=self.constant_value,
             language=self.language,
             source_path=self._loaded.source if self._loaded.from_csv else None,
+            source_sha256=self._loaded.sha256,
+            source_size=self._loaded.size,
             encoding=self._loaded.encoding,
             sep=self._loaded.sep,
             decimal=self._loaded.decimal,
@@ -273,7 +275,11 @@ class AutoCleaner:
             collected["__add_indicators__"] = reply in {"y", "yes", "o", "oui"}
         elif isinstance(answers, dict) and "__add_indicators__" in answers:
             collected["__add_indicators__"] = answers["__add_indicators__"]
-        return self._make_plan(collected, questions)
+        plan = self._make_plan(collected, questions)
+        # Every step was explicitly answered (destructive ones confirmed) in
+        # this dialogue, which is the explicit approval clean() requires.
+        plan.approve()
+        return plan
 
     def auto(
         self,
@@ -298,9 +304,57 @@ class AutoCleaner:
             plan.approve()
         return plan
 
-    def apply_plan(self, plan: CleaningPlan, *, warn: bool = True) -> CleaningPlan:
-        """Replay a saved plan on the current data (same shape expected)."""
+    @property
+    def schema_signature(self) -> str:
+        """Fingerprint of the current schema (column names + dtypes)."""
         profile = self._ensure_profile()
+        return schema_signature(profile.column_names, profile.dtypes)
+
+    def _target_risks(self, plan: CleaningPlan) -> list[str]:
+        """Columns whose characteristics changed enough to break their step."""
+        risks: list[str] = []
+        for step in plan.active_steps:
+            if step.column is None or step.column not in self._original.columns:
+                continue
+            s = self._original[step.column]
+            if step.strategy in {"convert_int", "convert_float"} or (
+                step.strategy == "impute"
+                and step.parameters.get("method") in {"mean", "median"}
+            ):
+                parsed = parse_numeric_series(
+                    s, decimal=self._loaded.decimal, thousands=self._loaded.thousands
+                )
+                ratio = float(parsed.notna().sum()) / max(int(s.notna().sum()), 1)
+                if ratio < 0.5:
+                    risks.append(
+                        i18n.t(
+                            "warn_column_changed",
+                            self.language,
+                            column=step.column,
+                            detail=f"numeric ratio {ratio:.0%}",
+                        )
+                    )
+        return risks
+
+    def apply_plan(
+        self,
+        plan: CleaningPlan,
+        *,
+        warn: bool = True,
+        strict: bool = False,
+    ) -> CleaningPlan:
+        """Replay a saved plan on the current data.
+
+        The plan's *schema* must be compatible with the current data; its
+        *content* may legitimately differ (monthly refresh).  With
+        ``strict=True`` any structural incompatibility raises
+        :class:`PlanError`; otherwise it is only warned about.  Missing
+        columns always raise (the plan cannot run).  Extra columns are never
+        an error, strict or not.
+        """
+        profile = self._ensure_profile()
+        plan.check(df=self._original)
+
         plan_cols = plan.source_columns or profile.column_names
         missing = [c for c in plan_cols if c not in profile.column_names]
         if missing:
@@ -308,20 +362,75 @@ class AutoCleaner:
             if warn:
                 warnings.warn(message, UserWarning, stacklevel=2)
             raise PlanError(message)
+
         extra = [c for c in profile.column_names if c not in plan.source_columns]
+        type_changes = [
+            f"{col}: {plan.source_dtypes.get(col)} -> {profile.dtypes.get(col)}"
+            for col in plan.source_columns
+            if plan.source_dtypes.get(col)
+            and profile.dtypes.get(col)
+            and plan.source_dtypes[col] != profile.dtypes[col]
+        ]
+        schema_changed = (
+            plan.schema_signature is not None
+            and plan.schema_signature != self.schema_signature
+        )
+        source_changed = bool(
+            plan.source_sha256
+            and self._loaded.sha256
+            and plan.source_sha256 != self._loaded.sha256
+        )
+        rows_changed = plan.source_rows is not None and plan.source_rows != profile.rows
         covered = {s.id.split(":collapse")[0] for s in plan.steps}
         new_issues = [
             f"{i.kind}:{i.column or ''}"
             for i in profile.issues
             if i.actionable and i.id not in covered
         ]
+        risks = self._target_risks(plan)
+
+        # Strict mode only refuses *structural* incompatibilities, never a
+        # refreshed file with new content but a compatible schema.
+        if strict and (type_changes or risks):
+            message = i18n.t(
+                "err_schema_incompatible",
+                self.language,
+                details="; ".join(type_changes + risks),
+            )
+            raise PlanError(message)
+
         if warn:
+            if source_changed:
+                warnings.warn(
+                    i18n.t("warn_source_changed", self.language, path=self._loaded.source),
+                    UserWarning,
+                    stacklevel=2,
+                )
+            if rows_changed and not source_changed:
+                warnings.warn(
+                    i18n.t(
+                        "warn_rows_changed",
+                        self.language,
+                        expected=plan.source_rows,
+                        actual=profile.rows,
+                    ),
+                    UserWarning,
+                    stacklevel=2,
+                )
             if extra:
                 warnings.warn(
                     i18n.t("warn_extra_columns", self.language, columns=", ".join(extra)),
                     UserWarning,
                     stacklevel=2,
                 )
+            if schema_changed and (type_changes or extra or missing):
+                warnings.warn(
+                    i18n.t("warn_schema_changed", self.language),
+                    UserWarning,
+                    stacklevel=2,
+                )
+            for risk in risks:
+                warnings.warn(risk, UserWarning, stacklevel=2)
             if new_issues:
                 warnings.warn(
                     i18n.t("warn_new_issues", self.language, issues=", ".join(new_issues)),
@@ -343,18 +452,27 @@ class AutoCleaner:
         return Preview(plan=self.plan, result=result, language=self.language)
 
     def clean(self, approve: bool = False) -> pd.DataFrame:
-        """Execute the approved plan on a copy and return the cleaned frame."""
+        """Execute the approved plan on a copy and return the cleaned frame.
+
+        Transactional: if any step fails, :class:`ExecutionError` is raised,
+        the original data is intact and no cleaned result is kept (a previous
+        result is discarded rather than served stale).
+        """
         if self.plan is None:
             raise NoPlanError(i18n.t("err_no_plan", self.language))
         if approve:
             self.plan.approve()
         if not self.plan.all_approved:
             raise ApprovalError(i18n.t("err_approval_required", self.language))
+        self.plan.check(df=self._original)
+        # Drop any previous result *before* executing: a failed run must never
+        # leave a stale or half-cleaned frame available as a valid result.
+        self._result = None
+        self._report = None
         result = execute_plan(
             self._original, self.plan, language=self.language, require_approval=True
         )
         self._result = result
-        self._report = None
         return result.df.copy(deep=True)
 
     # ----- outputs ----------------------------------------------------------

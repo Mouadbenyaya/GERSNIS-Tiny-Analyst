@@ -7,6 +7,7 @@ from typing import Any
 from . import i18n
 from .models import CleaningPlan, Issue, PlanStep, Profile
 from .question_engine import Question, _parse_answer
+from .utils import schema_signature
 
 # Deterministic execution order.  Rationale (also in executor/codegen/report):
 #   0 strip/collapse  -> stable text before token matching
@@ -59,6 +60,8 @@ def build_plan(
     constant_value: str = "Unknown",
     language: str = "en",
     source_path: str | None = None,
+    source_sha256: str | None = None,
+    source_size: int | None = None,
     encoding: str | None = None,
     sep: str | None = None,
     decimal: str = ".",
@@ -109,16 +112,20 @@ def build_plan(
                         parameters={},
                         expected_affected_rows=issue.details.get("multiple_internal", issue.count),
                         destructive=False,
-                        approved=True,
+                        approved=False,
                         reason=reason,
                     )
                 )
         elif issue.kind == "text_variants" and choice in {"canonical", "custom"}:
             strategy = "canonical_merge"
             groups = [dict(g) for g in issue.details.get("groups", [])]
-            if choice == "custom" and groups:
-                custom = str(meta.get("value") or q.custom_value or "")
-                groups[0]["canonical"] = custom
+            # The interactive "custom" prompt returns {"choice": "canonical",
+            # "value": ...}: honor the value for both spellings.
+            custom = meta.get("value")
+            if custom is None and choice == "custom" and q is not None:
+                custom = q.custom_value
+            if custom and groups:
+                groups[0]["canonical"] = str(custom)
             parameters = {"groups": groups}
         elif issue.kind == "numeric_as_text" and choice in {"convert_int", "convert_float"}:
             strategy = choice
@@ -171,7 +178,9 @@ def build_plan(
                 parameters=parameters,
                 expected_affected_rows=issue.count,
                 destructive=destructive,
-                approved=True,
+                # Never pre-approved: approval is an explicit act (see
+                # AutoCleaner.interactive / auto(approve=True) / clean(approve=True)).
+                approved=False,
                 reason=reason,
             )
         )
@@ -207,6 +216,11 @@ def build_plan(
     return CleaningPlan(
         source_columns=profile.column_names,
         source_path=source_path,
+        source_sha256=source_sha256,
+        source_size=source_size,
+        source_rows=profile.rows,
+        source_dtypes=dict(profile.dtypes),
+        schema_signature=schema_signature(profile.column_names, profile.dtypes),
         encoding=encoding,
         sep=sep,
         decimal=decimal,

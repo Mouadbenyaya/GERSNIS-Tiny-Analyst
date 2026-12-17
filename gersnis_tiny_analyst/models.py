@@ -12,11 +12,45 @@ from pathlib import Path
 from typing import Any, Literal
 
 import pandas as pd
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from . import i18n
+from .exceptions import PlanError
 
 __version__ = "0.1.0"
+
+KNOWN_STRATEGIES = frozenset(
+    {
+        "skip",
+        "strip",
+        "collapse_spaces",
+        "disguised_to_na",
+        "canonical_merge",
+        "convert_int",
+        "convert_float",
+        "convert_string",
+        "impute",
+        "drop_rows",
+        "dedupe",
+    }
+)
+# Which detected issue each strategy is allowed to answer (None = any).
+STRATEGY_ISSUES: dict[str, frozenset[str] | None] = {
+    "skip": None,
+    "strip": frozenset({"whitespace"}),
+    "collapse_spaces": frozenset({"whitespace"}),
+    "disguised_to_na": frozenset({"disguised_missing"}),
+    "canonical_merge": frozenset({"text_variants"}),
+    "convert_int": frozenset({"numeric_as_text"}),
+    "convert_float": frozenset({"numeric_as_text"}),
+    "convert_string": frozenset({"mixed_types"}),
+    "impute": frozenset({"missing"}),
+    "drop_rows": frozenset({"missing"}),
+    "dedupe": frozenset({"exact_duplicates", "key_duplicates"}),
+}
+DESTRUCTIVE_STRATEGIES = frozenset({"impute", "drop_rows", "dedupe", "canonical_merge"})
+IMPUTATION_METHODS = frozenset({"mean", "median", "mode", "constant"})
+CONVERSION_STRATEGIES = frozenset({"convert_int", "convert_float", "convert_string"})
 
 
 class Issue(BaseModel):
@@ -116,6 +150,33 @@ class PlanStep(BaseModel):
     def is_skip(self) -> bool:
         return self.strategy == "skip"
 
+    @model_validator(mode="after")
+    def _validate_step(self) -> "PlanStep":
+        """Reject impossible steps at construction (and on JSON load)."""
+        if self.strategy not in KNOWN_STRATEGIES:
+            raise ValueError(f"Unknown strategy: {self.strategy!r}")
+        if self.strategy not in {"skip", "dedupe"} and not self.column:
+            raise ValueError(f"Strategy {self.strategy!r} requires a column")
+        if self.strategy == "impute":
+            method = self.parameters.get("method")
+            if method not in IMPUTATION_METHODS:
+                raise ValueError(
+                    f"impute requires method in {sorted(IMPUTATION_METHODS)}, got {method!r}"
+                )
+        if self.strategy in {"convert_int", "convert_float"}:
+            decimal = self.parameters.get("decimal", ".")
+            if decimal not in {".", ","}:
+                raise ValueError(f"decimal must be '.' or ',', got {decimal!r}")
+        if self.strategy == "dedupe":
+            keep = self.parameters.get("keep", "first")
+            if keep not in {"first", "last"}:
+                raise ValueError(f"dedupe keep must be 'first' or 'last', got {keep!r}")
+        if self.strategy in DESTRUCTIVE_STRATEGIES and not self.destructive:
+            raise ValueError(
+                f"Strategy {self.strategy!r} is destructive and must be flagged destructive"
+            )
+        return self
+
 
 class CleaningPlan(BaseModel):
     """Serializable, replayable sequence of :class:`PlanStep` objects."""
@@ -128,6 +189,13 @@ class CleaningPlan(BaseModel):
     )
     source_columns: list[str] = Field(default_factory=list)
     source_path: str | None = None
+    # Identity of the exact source file (content) ...
+    source_sha256: str | None = None
+    source_size: int | None = None
+    source_rows: int | None = None
+    # ... versus the compatibility of its structure (schema).
+    source_dtypes: dict[str, str] = Field(default_factory=dict)
+    schema_signature: str | None = None
     encoding: str | None = None
     sep: str | None = None
     decimal: str | None = None
@@ -155,6 +223,76 @@ class CleaningPlan(BaseModel):
         """Mark every active step as approved (explicit opt-in only)."""
         for step in self.active_steps:
             step.approved = True
+
+    def check(self, df: pd.DataFrame | None = None) -> None:
+        """Validate the plan's internal consistency before execution.
+
+        Raises :class:`PlanError` listing every problem found: strategy/issue
+        mismatch, duplicated or contradictory steps, columns that do not exist
+        (in ``source_columns`` or in ``df`` when supplied), invalid dedupe
+        subsets.  Approval is *not* checked here: previews run unapproved
+        plans; the executor enforces approval for real runs.
+        """
+        problems: list[str] = []
+        seen: dict[tuple, int] = {}
+        imputed: set[str] = set()
+        dropped: set[str] = set()
+        conversions: dict[str, str] = {}
+        for n, step in enumerate(self.steps, start=1):
+            if step.is_skip:
+                continue
+            family = STRATEGY_ISSUES.get(step.strategy)
+            if family is not None and step.issue not in family:
+                problems.append(
+                    f"step {n}: strategy {step.strategy!r} does not match issue {step.issue!r}"
+                )
+            if step.strategy in DESTRUCTIVE_STRATEGIES and not step.destructive:
+                problems.append(
+                    f"step {n}: destructive strategy {step.strategy!r} is not flagged destructive"
+                )
+            signature = (
+                step.column,
+                step.strategy,
+                repr(sorted(step.parameters.items())),
+            )
+            if signature in seen:
+                problems.append(f"step {n}: duplicates step {seen[signature]}")
+            else:
+                seen[signature] = n
+            if step.column is not None:
+                if self.source_columns and step.column not in self.source_columns:
+                    problems.append(
+                        f"step {n}: column {step.column!r} is not part of the plan's schema"
+                    )
+                if df is not None and step.column not in df.columns:
+                    problems.append(f"step {n}: column {step.column!r} is not in the data")
+            if step.strategy == "impute":
+                if step.column in imputed:
+                    problems.append(f"step {n}: column {step.column!r} is imputed twice")
+                imputed.add(str(step.column))
+            if step.strategy == "drop_rows":
+                dropped.add(str(step.column))
+            if step.strategy in CONVERSION_STRATEGIES:
+                previous = conversions.get(str(step.column))
+                if previous is not None and previous != step.strategy:
+                    problems.append(
+                        f"step {n}: contradictory conversions on {step.column!r} "
+                        f"({previous} then {step.strategy})"
+                    )
+                conversions[str(step.column)] = step.strategy
+            if step.strategy == "dedupe":
+                for col in step.parameters.get("subset") or []:
+                    if df is not None and col not in df.columns:
+                        problems.append(
+                            f"step {n}: dedupe subset column {col!r} is not in the data"
+                        )
+        overlap = imputed & dropped
+        if overlap:
+            problems.append(
+                "steps both impute and drop rows on: " + ", ".join(sorted(overlap))
+            )
+        if problems:
+            raise PlanError("Invalid cleaning plan: " + "; ".join(problems))
 
     def to_dataframe(self) -> pd.DataFrame:
         """Return an inspectable table of the plan (one row per step)."""

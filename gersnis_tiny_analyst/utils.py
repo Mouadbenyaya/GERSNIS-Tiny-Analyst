@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -24,6 +27,26 @@ DEFAULT_DISGUISED_TOKENS = (
     "?",
     "nan",
 )
+
+
+def file_sha256(path: str | Path, chunk_size: int = 1 << 20) -> str:
+    """SHA-256 of a file, read in chunks (no full-file copy in memory)."""
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda: handle.read(chunk_size), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def schema_signature(columns, dtypes: dict[str, str]) -> str:
+    """Stable fingerprint of the *schema* (column names + dtypes), not the data.
+
+    Two monthly exports with identical structure share the same signature even
+    when their rows differ, which is exactly what plan replay needs.
+    """
+    payload = {str(c): str(dtypes.get(str(c), dtypes.get(c, ""))) for c in columns}
+    text = json.dumps(payload, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def missing_token_set(tokens) -> set[str]:

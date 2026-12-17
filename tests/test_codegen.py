@@ -110,7 +110,9 @@ class TestCodegen:
         ]:
             assert call in code, call
         assert "import pandas as pd" in code
-        assert "gersnis_tiny_analyst" not in code  # standalone: no library import
+        # Standalone: the generated script must not import the library.
+        assert "import gersnis_tiny_analyst" not in code
+        assert "from gersnis_tiny_analyst" not in code
 
     def test_generated_code_is_equivalent_to_executor(self):
         cleaner = AutoCleaner(str(DATA / "messy_customers.csv"))
@@ -133,10 +135,41 @@ class TestCodegen:
         assert len(written) > 0
         assert "notes_was_missing" in written.columns
 
+    def test_unsupported_strategy_is_rejected_at_construction(self):
+        # Validation happens at the boundary: a bogus strategy never becomes a plan.
+        with pytest.raises(ValueError, match="Unknown strategy"):
+            PlanStep(id="bad", column="x", issue="x", strategy="bogus", approved=True)
+
     def test_unsupported_strategy_raises_at_runtime(self):
-        plan = CleaningPlan(
+        # Defense in depth: a plan built without validation (model_construct)
+        # must still fail loudly at execution time, never silently.
+        step = PlanStep.model_construct(
+            id="bad",
+            column="x",
+            issue="x",
+            strategy="bogus",
+            parameters={},
+            expected_affected_rows=0,
+            destructive=False,
+            approved=True,
+            reason="",
+        )
+        plan = CleaningPlan.model_construct(
+            version="0.1.0",
+            created_at="2026-01-01T00:00:00+00:00",
             source_columns=["x"],
-            steps=[PlanStep(id="bad", column="x", issue="x", strategy="bogus", approved=True)],
+            source_path=None,
+            source_sha256=None,
+            source_size=None,
+            source_rows=None,
+            source_dtypes={},
+            schema_signature=None,
+            encoding=None,
+            sep=None,
+            decimal=None,
+            language="en",
+            steps=[step],
+            notes=[],
         )
         namespace: dict = {}
         exec(compile(to_code(plan), "generated_clean.py", "exec"), namespace)

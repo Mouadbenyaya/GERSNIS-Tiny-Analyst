@@ -31,11 +31,16 @@ _STRINGS: dict[str, dict[str, str]] = {
         "err_invalid_input_type": "Expected a path (str/pathlib) or a pandas DataFrame, got {type}.",
         "err_no_dropped": "No rows have been dropped yet (run clean() first).",
         "err_plan_missing_columns": "Plan references missing columns: {columns}",
+        "err_schema_incompatible": "Strict mode: the schema is incompatible with this plan: {details}",
         "err_plan_new_issues": "New issues not covered by this plan: {issues}",
         "err_plan_column_count": (
             "Plan was built for {expected} columns but the data has {actual}."
         ),
         "err_not_approved": "Step {index} is not approved; nothing was executed.",
+        "err_destructive_unflagged": (
+            "Step {index} ({strategy} on '{column}') is destructive but not flagged as "
+            "such; refusing to execute it."
+        ),
         "err_unsupported_strategy": "Unsupported strategy: {strategy}",
         "err_invalid_policy": "Unknown policy '{policy}' (use 'conservative').",
         "err_invalid_language": "Unknown language '{language}' (use 'en' or 'fr').",
@@ -131,6 +136,21 @@ _STRINGS: dict[str, dict[str, str]] = {
         "warn_type_conversion_skipped": (
             "Column '{column}' was not converted; numeric imputation was downgraded to 'leave'."
         ),
+        "warn_source_changed": (
+            "Source file content changed since this plan was created: {path}. "
+            "Schema compatibility is checked separately; continuing is safe for a data refresh."
+        ),
+        "warn_rows_changed": (
+            "Row count changed since the plan was created ({expected} -> {actual}); "
+            "expected for a refresh, but review the preview."
+        ),
+        "warn_schema_changed": (
+            "The schema (columns or dtypes) differs from the plan's schema signature."
+        ),
+        "warn_column_changed": (
+            "Column '{column}' significantly changed since the plan was created ({detail}); "
+            "its step may do nothing or fail."
+        ),
         "warn_no_variants": "No case/accent-only variants found in '{column}'.",
         "warn_replay_changes": "Plan replay: {n} row(s) would be dropped.",
         # ----- report --------------------------------------------------------
@@ -209,11 +229,16 @@ _STRINGS: dict[str, dict[str, str]] = {
         ),
         "err_no_dropped": "Aucune ligne supprimée (exécutez d'abord clean()).",
         "err_plan_missing_columns": "Colonnes absentes du plan : {columns}",
+        "err_schema_incompatible": "Mode strict : le schéma est incompatible avec ce plan : {details}",
         "err_plan_new_issues": "Nouveaux problèmes non couverts par ce plan : {issues}",
         "err_plan_column_count": (
             "Le plan a été construit pour {expected} colonnes mais les données en ont {actual}."
         ),
         "err_not_approved": "L'étape {index} n'est pas approuvée ; rien n'a été exécuté.",
+        "err_destructive_unflagged": (
+            "L'étape {index} ({strategy} sur '{column}') est destructive mais n'est pas "
+            "marquée comme telle ; exécution refusée."
+        ),
         "err_unsupported_strategy": "Stratégie non prise en charge : {strategy}",
         "err_invalid_policy": "Politique inconnue '{policy}' (utilisez 'conservative').",
         "err_invalid_language": "Langue inconnue '{language}' (utilisez 'en' ou 'fr').",
@@ -310,6 +335,21 @@ _STRINGS: dict[str, dict[str, str]] = {
         "warn_extra_columns": "Nouvelles colonnes dans le fichier (ignorées par le plan) : {columns}",
         "warn_type_conversion_skipped": (
             "La colonne '{column}' n'a pas été convertie ; l'imputation numérique est remplacée par « ne rien changer »."
+        ),
+        "warn_source_changed": (
+            "Le contenu du fichier source a changé depuis la création de ce plan : {path}. "
+            "La compatibilité du schéma est vérifiée séparément ; continuer est sûr pour un rafraîchissement."
+        ),
+        "warn_rows_changed": (
+            "Le nombre de lignes a changé depuis la création du plan ({expected} -> {actual}) ; "
+            "attendu pour un rafraîchissement, mais vérifiez l'aperçu."
+        ),
+        "warn_schema_changed": (
+            "Le schéma (colonnes ou types) diffère de la signature de schéma du plan."
+        ),
+        "warn_column_changed": (
+            "La colonne '{column}' a significativement changé depuis la création du plan ({detail}) ; "
+            "son étape peut ne rien faire ou échouer."
         ),
         "warn_no_variants": "Aucune variante différant seulement par la casse/les accents dans '{column}'.",
         "warn_replay_changes": "Rejeu du plan : {n} ligne(s) seraient supprimées.",

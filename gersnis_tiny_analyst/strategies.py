@@ -161,7 +161,12 @@ def impute(
         fill = modes.iloc[0] if len(modes) else (value if value is not None else "Unknown")
         df[column] = s.fillna(fill)
     elif method == "constant":
-        df[column] = s.fillna(value if value is not None else "Unknown")
+        fill = value if value is not None else "Unknown"
+        # A string fill on a numeric column upcasts to object anyway; casting
+        # explicitly avoids pandas' "incompatible fill value" future error.
+        if not isinstance(fill, (int, float)) and not pd.api.types.is_object_dtype(s):
+            s = s.astype(object)
+        df[column] = s.fillna(fill)
     else:  # pragma: no cover - guarded by planner
         raise ValueError(f"Unknown imputation method: {method}")
     if indicator:

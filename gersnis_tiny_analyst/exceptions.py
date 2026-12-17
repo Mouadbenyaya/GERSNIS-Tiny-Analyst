@@ -59,11 +59,24 @@ class ExecutionError(GersnisError):
     """An approved step failed during execution.
 
     The executor guarantees that the original frame is untouched when this is
-    raised; the original exception, if any, is stored in ``original_exception``.
+    raised; the original exception, if any, is stored in ``original_exception``
+    and the responsible step is identified by ``step_index``, ``strategy`` and
+    ``column``.
     """
 
-    def __init__(self, message, original_exception=None):
+    def __init__(
+        self,
+        message,
+        original_exception=None,
+        *,
+        step_index: int | None = None,
+        strategy: str | None = None,
+        column: str | None = None,
+    ):
         self.original_exception = original_exception
+        self.step_index = step_index
+        self.strategy = strategy
+        self.column = column
         super().__init__(message)
 
 

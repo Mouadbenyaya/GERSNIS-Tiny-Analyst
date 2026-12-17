@@ -8,8 +8,8 @@ from typing import Any
 import pandas as pd
 
 from . import i18n
-from .exceptions import ApprovalError, ExecutionError
-from .models import CleaningPlan, PlanStep
+from .exceptions import ApprovalError, ExecutionError, PlanError
+from .models import DESTRUCTIVE_STRATEGIES, CleaningPlan, PlanStep
 from .planner import OP_ORDER
 from . import strategies
 
@@ -86,6 +86,19 @@ def execute_plan(
                 )
             )
             continue
+        # Fail closed even if a caller bypassed Pydantic validation
+        # (model_construct): a destructive strategy must be flagged as such,
+        # and must be approved before anything is executed.
+        if step.strategy in DESTRUCTIVE_STRATEGIES and not step.destructive:
+            raise PlanError(
+                i18n.t(
+                    "err_destructive_unflagged",
+                    lang,
+                    index=log_index,
+                    strategy=step.strategy,
+                    column=step.column or "",
+                )
+            )
         if require_approval and not step.approved:
             raise ApprovalError(
                 i18n.t("err_not_approved", lang, index=log_index)
@@ -156,6 +169,9 @@ def execute_plan(
                     error=exc,
                 ),
                 original_exception=exc,
+                step_index=log_index,
+                strategy=step.strategy,
+                column=column,
             ) from exc
 
         after_rows = len(work)

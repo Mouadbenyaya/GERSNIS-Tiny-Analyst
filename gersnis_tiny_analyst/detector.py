@@ -245,11 +245,16 @@ def detect_issues(
             else:
                 parsed = pd.Series(pd.NA, index=s.index, dtype="Float64")
             numeric_capable = int(parsed.notna().sum()) > 2
-            skew = (
-                float(parsed.dropna().skew()) if numeric_capable and len(parsed.dropna()) > 2 else 0.0
+            skew_value = (
+                parsed.dropna().skew()
+                if numeric_capable and len(parsed.dropna()) > 2
+                else None
             )
-            if skew is not None and pd.isna(skew):
-                skew = 0.0
+            # skew() returns pd.NA (not NaN) on some pandas versions for
+            # constant input; float(pd.NA) would raise TypeError.
+            skew = (
+                float(skew_value) if skew_value is not None and pd.notna(skew_value) else 0.0
+            )
             ratio = float(parsed.notna().sum()) / max(int(present.sum()), 1)
         else:
             parsed = pd.to_numeric(s, errors="coerce")

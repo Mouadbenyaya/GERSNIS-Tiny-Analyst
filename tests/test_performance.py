@@ -95,6 +95,29 @@ def _make_frame(rows: int = ROWS, cols: int = COLS) -> pd.DataFrame:
     return df
 
 
+def test_memory_peak_is_bounded():
+    """Peak Python allocations stay within a small multiple of the input."""
+    import tracemalloc
+
+    df = _make_frame(rows=50_000)
+    in_bytes = int(df.memory_usage(deep=True).sum())
+    tracemalloc.start()
+    try:
+        cleaner = AutoCleaner(df)
+        cleaner.analyze()
+        cleaner.auto(policy="conservative", approve=True)
+        cleaner.preview()
+        cleaner.clean()
+        _, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    print(
+        f"\nMEM: peak {peak / 1e6:.1f} MB for {in_bytes / 1e6:.1f} MB input "
+        f"({peak / in_bytes:.1f}x)"
+    )
+    assert peak < 4 * in_bytes
+
+
 @pytest.mark.slow
 def test_one_million_rows_twenty_columns():
     df = _make_frame()
